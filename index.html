@@ -529,6 +529,7 @@ form .btn-p{width:100%;padding-left:28px}
 <!-- ============ WHATSAPP BUTTON + BACK TO TOP ============ -->
 <style>
 .fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wa-ico{width:28px;height:28px;background:currentColor;-webkit-mask:url(assets/img/whatsapp.svg) center/contain no-repeat;mask:url(assets/img/whatsapp.svg) center/contain no-repeat}
 .fab-b{width:56px;height:56px;border-radius:50%;border:0;background:var(--green);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(10,25,17,.25);transition:background .2s}
 .fab-b:hover{background:var(--green-d)}
 .top{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -547,7 +548,7 @@ form .btn-p{width:100%;padding-left:28px}
   <a data-wa="nagao" href="#" target="_blank" rel="noopener"><div>Nagao Imóveis<span>Imóveis residenciais</span></div><svg class="ico"><use href="#i-arrow"/></svg></a>
   <a data-wa="cais" href="#" target="_blank" rel="noopener"><div>Cais Ativos Imobiliários<span>Imóveis industriais e portuários</span></div><svg class="ico"><use href="#i-arrow"/></svg></a>
  </div>
- <button class="fab-b" id="fab" aria-label="Falar pelo WhatsApp" aria-expanded="false" aria-controls="pick"><svg class="ico" style="width:26px;height:26px"><use href="#i-msg"/></svg></button>
+ <button class="fab-b" id="fab" aria-label="Falar pelo WhatsApp" aria-expanded="false" aria-controls="pick"><span class="wa-ico" aria-hidden="true"></span></button>
 </div>
 
 <!-- ============ PRIVACY POLICY (modal) ============ -->
