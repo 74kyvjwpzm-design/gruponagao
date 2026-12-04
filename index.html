@@ -508,6 +508,11 @@ form .btn-p{width:100%;padding-left:28px}
 .ft li a:hover,.ft li button:hover{color:#fff}
 .ft-b{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:24px;font-size:14px;color:rgba(255,255,255,.6)}
 .ft-b button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+.ft-r{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+@media(max-width:760px){.ft{padding-bottom:104px}.ft-r{flex-direction:column;align-items:flex-start;gap:4px}}
+.credit{font-size:12.5px;color:rgba(255,255,255,.42)}
+.credit a{color:rgba(255,255,255,.6);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);padding:6px 0 1px;transition:color .3s,border-color .3s}
+.credit a:hover{color:var(--warm);border-color:var(--warm)}
 @media(max-width:760px){.ft-g{grid-template-columns:1fr 1fr}.ft-g>div:first-child{grid-column:1/-1}}
 </style>
 <footer class="ft">
@@ -517,7 +522,7 @@ form .btn-p{width:100%;padding-left:28px}
    <nav aria-label="Links rápidos"><h3>NAVEGAÇÃO</h3><ul><li><a href="#inicio">Início</a></li><li><a href="#sobre">Sobre o grupo</a></li><li><a href="#empresas">Nossas empresas</a></li><li><a href="#contato">Contato</a></li></ul></nav>
    <div><h3>REDES SOCIAIS</h3><ul id="ft-soc"></ul></div>
   </div>
-  <div class="ft-b"><span>© 2026 Grupo Nagao. Todos os direitos reservados.</span><button type="button" data-privacy>Política de Privacidade</button></div>
+  <div class="ft-b"><span>© 2026 Grupo Nagao. Todos os direitos reservados.</span><span class="ft-r"><button type="button" data-privacy>Política de Privacidade</button><span class="credit">Feito por <a href="https://www.instagram.com/conceittomarketing/" target="_blank" rel="noopener" aria-label="Feito por ConceittoMarketing — abrir Instagram @conceittomarketing">ConceittoMarketing</a></span></span></div>
  </div>
 </footer>
 
