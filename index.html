@@ -164,7 +164,17 @@ p{margin:0 0 1em}a{color:inherit}img{max-width:100%;display:block}
 .glow i:last-child{width:46vmax;height:46vmax;left:-14vmax;bottom:-12vmax;background:radial-gradient(circle,#8A7448 0%,transparent 62%);opacity:.32;animation:drift 28s ease-in-out infinite alternate-reverse}
 @keyframes drift{to{transform:translate(-8vmax,6vmax) scale(1.12)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero h1,.hero .sub,.hero .logo{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}.hero .sub{animation-delay:.15s}.hero h1{animation-delay:.08s}
+.hero .sub,.hero .logo{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}.hero .sub{animation-delay:.15s}
+/* Iluminação: faixa de luz que atravessa a abertura + título que "acende" letra a letra */
+.sweep{position:absolute;top:0;bottom:0;left:-50%;width:45%;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+ background:linear-gradient(100deg,transparent 0%,rgba(233,211,164,0) 30%,rgba(255,234,186,.24) 50%,rgba(233,211,164,0) 70%,transparent 100%);
+ animation:sweep 12s cubic-bezier(.4,0,.2,1) .5s infinite both}
+.sweep.s2{width:22%;animation-delay:.85s;opacity:.6}
+@keyframes sweep{0%{transform:translateX(0)}20%,100%{transform:translateX(var(--sx,380%))}}
+.sweep.s2{--sx:770%}
+.hero h1 .w{display:inline-block;white-space:nowrap}
+.hero h1 .c{display:inline-block;animation:lit .7s ease-out both}
+@keyframes lit{0%{color:rgba(255,255,255,.1);text-shadow:none}55%{color:#fffaf0;text-shadow:0 0 2px rgba(255,245,220,.9),0 0 18px rgba(233,211,164,.6),0 0 46px rgba(233,211,164,.35)}100%{color:#fff;text-shadow:0 0 1px rgba(255,245,220,.5),0 0 22px rgba(233,211,164,.22)}}
 .gate{animation:rise 1.2s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
 .hero-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
@@ -191,9 +201,10 @@ p{margin:0 0 1em}a{color:inherit}img{max-width:100%;display:block}
  <!-- FUNDO: geometria arquitetônica animada (canvas). Para usar fotografia, troque por <img class="hero-art" src="..." alt="..."> -->
  <canvas class="hero-art" id="topo" aria-hidden="true"></canvas>
  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+ <div class="sweep" aria-hidden="true"></div><div class="sweep s2" aria-hidden="true"></div>
  <div class="wrap hero-top">
   <span class="logo lw" role="img" aria-label="Grupo Nagao"></span>
-  <h1 id="h1">Um grupo, soluções imobiliárias completas</h1>
+  <h1 id="h1" aria-label="Um grupo, soluções imobiliárias completas">Um grupo, soluções imobiliárias completas</h1>
   <p class="sub">Especialistas no mercado imobiliário residencial, industrial e portuário de Paranaguá.</p>
  </div>
  <div class="wrap">
@@ -574,6 +585,10 @@ for (const k of ["nagao", "cais"]) {
 const ig = '<svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>';
 $("#soc").innerHTML = CONFIG.instagram.map(i => `<a href="${esc(i.url)}" target="_blank" rel="noopener">${ig}${esc(i.handle)}</a>`).join("");
 $("#ft-soc").innerHTML = CONFIG.instagram.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener" aria-label="Instagram ${esc(i.handle)}">${ig}${esc(i.handle)}</a></li>`).join("");
+
+/* Título da abertura: cada letra acende em sequência */
+{ const h = $("#h1"); let i = 0;
+  h.innerHTML = h.textContent.trim().split(" ").map(w => '<span class="w" aria-hidden="true">' + Array.from(w).map(ch => '<span class="c" style="animation-delay:' + (0.3 + (i++) * 0.035).toFixed(3) + 's">' + esc(ch) + '</span>').join("") + '</span>').join(" "); }
 
 /* Cabeçalho: estado ao rolar, seção ativa, menu mobile */
 const hdr = $("#hdr"), topBtn = $("#top");
