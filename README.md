@@ -58,6 +58,6 @@ Se o envio falhar, o site oferece automaticamente o envio pelo WhatsApp da empre
 
 - [ ] CRECI da Cais
 - [ ] Texto definitivo da Política de Privacidade
-- [ ] Domínio definitivo (canonical / Open Graph / imagem de compartilhamento)
+- [x] Domínio definitivo: gruponagao.com (arquivo `CNAME`, canonical e Open Graph configurados)
 - [ ] Ativar o formulário no FormSubmit
 - [ ] Confirmar o domínio da Cais (`caisativosimobiliario.com.br` × Instagram `@caisativosimobiliarios`)
